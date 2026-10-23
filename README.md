@@ -2,7 +2,7 @@
 
 Este repositorio contiene la aplicación "Polla El Fenix". Este README resume las mejoras realizadas relacionadas con el autocompletado de nombres y la navegación entre celdas.
 
-Desarrollado por: Sneider22 y rmaneiro28
+Desarrollado por: Sneider22 y rmaneiro28.
 
 ## Resumen de cambios implementados
 - Autocompletado en el modal "AGREGAR NUEVA JUGADA" usando los nombres registrados en la base de jugadores (`JugadoresDB`).
