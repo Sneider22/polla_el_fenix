@@ -51,13 +51,6 @@ polla_el_fenix/
 └── supabase-schema.sql  Tablas: jugadores, jugadas, resultados, marcadores y potes
 ```
 
-## Uso
-
-1. Crea las tablas en Supabase con `supabase-schema.sql` y coloca tus credenciales en `supabase-config.js`.
-2. Abre `login.html` en el navegador e inicia sesión.
-3. Registra las jugadas desde **Agregar nueva jugada** o directamente en las tablas, y gestiona los jugadores desde **Gestionar jugadores**.
-4. Al final del día, selecciona los resultados para calcular los ganadores y consúltalos en `resultados.html`.
-
 ## Autores
 
 Desarrollado por **Sneider Araque** y **Rúbel Maneiro**.
