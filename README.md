@@ -1,45 +1,66 @@
-# Polla El Fenix — Documentación de Autocompletado y Navegación
+<div align="center">
 
-Este repositorio contiene la aplicación "Polla El Fenix". Este README resume las mejoras realizadas relacionadas con el autocompletado de nombres y la navegación entre celdas.
+# Polla El Fénix
 
-Desarrollado por: Sneider22 y rmaneiro28.
+Aplicación web para administrar las jugadas de una polla de números: registro de jugadores y jugadas, carga de los resultados del día, cálculo de aciertos y reparto de los potes entre los ganadores.
 
-## Resumen de cambios implementados
-- Autocompletado en el modal "AGREGAR NUEVA JUGADA" usando los nombres registrados en la base de jugadores (`JugadoresDB`).
-- Autocompletado integrado en la columna "Nombre" de las tablas (POLLA / MICRO): al hacer doble clic en la celda, aparece un input con sugerencias.
-- Prioridad por prefijo: las sugerencias muestran primero los nombres que comienzan por la cadena escrita y luego las que la contienen.
-- Límite de sugerencias: máximo 7 ítems.
-- Mensaje "Sin resultados" cuando no se encuentran coincidencias.
-- Al escribir un nombre nuevo directamente en la tabla y salir de la celda, el nombre se guarda automáticamente en la base de datos de jugadores (`JugadoresDB`) si está disponible, y siempre se añade a la lista en memoria para el autocompletado durante la sesión.
-- Navegación con teclado dentro de la tabla:
-  - Tab / Shift+Tab — ya existentes: pasar a la siguiente/anterior celda editable.
-  - Flecha derecha (➡️) — si el caret está al final del input, pasa a la celda editable de la derecha.
-  - Flecha izquierda (⬅️) — si el caret está al inicio, pasa a la celda editable de la izquierda.
-  - Flecha arriba (⬆️) / Flecha abajo (⬇️) — mueven a la celda editable de la misma columna en la fila superior / inferior.
-- UX móvil: transiciones en los items de sugerencia (translate-x) para una sensación de deslizamiento.
+[![Ver sitio](https://img.shields.io/badge/Ver_sitio-apuestaselfenix-E8590C?style=for-the-badge&logo=netlify&logoColor=white)](https://apuestaselfenix.netlify.app)
 
-## Archivos modificados
-- `main.js` — principal lugar de los cambios:
-  - Carga y cache en memoria de jugadores: `loadAllPlayersForAutocomplete` y `allPlayersSupabase`.
-  - Autocomplete: `handleAutocompleteInput`, `showAutocomplete`, `selectAutocompleteItem`, `hideAutocomplete`.
-  - Integración en tabla: `makeCellEditable` ahora crea un wrapper con sugerencias y auto-guardado.
-  - Navegación con flechas: handlers para ArrowLeft, ArrowRight, ArrowUp y ArrowDown.
-- `index.html` — ya incluía el contenedor del modal; no se requieren cambios de estructura mayores (se reutiliza `#autocompleteList` en el modal).
+![HTML5](https://img.shields.io/badge/HTML5-0D233A?style=for-the-badge&logo=html5&logoColor=E34F26)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0D233A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
+![JavaScript](https://img.shields.io/badge/JavaScript-0D233A?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
+![Supabase](https://img.shields.io/badge/Supabase-0D233A?style=for-the-badge&logo=supabase&logoColor=3ECF8E)
 
-## Cómo usar (usuario)
-1. Abrir `index.html` en un navegador (asegúrate de tener configurada la parte de Supabase si usas almacenamiento remoto).
-2. Gestionar jugadores: Opcionalmente usa "GESTIONAR JUGADORES" para añadir jugadores manualmente.
-3. Agregar jugada (modal): al escribir en "NOMBRE DEL JUGADOR" verás sugerencias (máx. 7). Selecciona con mouse o teclado.
-4. Editar directamente en la tabla: haz doble clic en la celda Nombre, escribe; si es un nombre nuevo, al salir se guardará automáticamente y estará disponible para autocompletar en otras filas.
-5. Navegación ágil: usa Tab/Shift+Tab o las flechas → ← ↑ ↓ según lo explicado.
+</div>
 
-## Notas técnicas
-- El autocompletado busca en `allPlayersSupabase`, que se carga desde `JugadoresDB.obtenerTodos()` si `JugadoresDB` está disponible. Si no hay conexión con Supabase la lista se mantendrá en memoria (los nombres nuevos se añadirán en la sesión).
-- El guardado automático usa `JugadoresDB.crear(name)` si `JugadoresDB` ofrece ese método.
-- El filtrado prioriza `startsWith` y luego `includes` para una mejor experiencia de búsqueda.
+## Acerca del proyecto
 
-## Créditos
-Desarrollado por:
-* [@rmaneiro28](https://github.com/rmaneiro28)
-* [@Sneider22](https://github.com/Sneider22)
+El sistema maneja dos modalidades de juego: **Polla**, de 6 números, y **Micro**, de 3 números. El administrador inicia sesión, registra las jugadas de cada jugador, selecciona los números ganadores del día y el sistema calcula los aciertos, los ganadores y el premio que le corresponde a cada uno según el pote diario y el semanal. Los resultados se publican en una página aparte para que los jugadores los consulten.
 
+## Funcionalidades
+
+- Tablas de jugadas para Polla y Micro, editables directamente con doble clic y con navegación por teclado (Tab y flechas).
+- Autocompletado de nombres de jugadores, con prioridad a los que empiezan por lo escrito y un máximo de 7 sugerencias. Los nombres nuevos se guardan automáticamente.
+- Selección de los números ganadores del día, conteo de aciertos y cálculo del premio por ganador.
+- Manejo de potes diario y semanal.
+- Página pública de resultados e inicio de sesión para el administrador.
+
+## Tecnologías
+
+| Tecnología | Uso |
+|---|---|
+| HTML5 | Estructura de las páginas de administración, resultados e inicio de sesión |
+| Tailwind CSS | Estilos y diseño adaptable |
+| JavaScript | Lógica de jugadas, autocompletado, aciertos y potes |
+| Supabase | Base de datos y autenticación |
+| Netlify | Despliegue |
+
+## Estructura del proyecto
+
+```
+polla_el_fenix/
+├── index.html           Panel de administración de jugadas
+├── main.js              Tablas, autocompletado, navegación por teclado, aciertos y potes
+├── resultados.html      Página pública de resultados del día
+├── resultados.js        Carga y muestra de resultados y ganadores
+├── login.html           Inicio de sesión
+├── login.js             Lógica del formulario de inicio de sesión
+├── auth.js              Control de la sesión del administrador
+├── config.js            Configuración general
+├── supabase-config.js   Conexión con Supabase
+└── supabase-schema.sql  Tablas: jugadores, jugadas, resultados, marcadores y potes
+```
+
+## Uso
+
+1. Crea las tablas en Supabase con `supabase-schema.sql` y coloca tus credenciales en `supabase-config.js`.
+2. Abre `login.html` en el navegador e inicia sesión.
+3. Registra las jugadas desde **Agregar nueva jugada** o directamente en las tablas, y gestiona los jugadores desde **Gestionar jugadores**.
+4. Al final del día, selecciona los resultados para calcular los ganadores y consúltalos en `resultados.html`.
+
+## Autores
+
+Desarrollado por **Sneider Araque** y **Rúbel Maneiro**.
+
+[![GitHub](https://img.shields.io/badge/GitHub-Sneider22-0D233A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Sneider22)
+[![GitHub](https://img.shields.io/badge/GitHub-rmaneiro28-0D233A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rmaneiro28)
