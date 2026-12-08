@@ -4,12 +4,12 @@
 
 Aplicación web para administrar las jugadas de una polla de números: registro de jugadores y jugadas, carga de los resultados del día, cálculo de aciertos y reparto de los potes entre los ganadores.
 
-[![Ver sitio](https://img.shields.io/badge/Ver_sitio-apuestaselfenix-E8590C?style=for-the-badge&logo=netlify&logoColor=white)](https://apuestaselfenix.netlify.app)
+[![Ver sitio](docs/badges/ver-sitio-apuestaselfenix.svg)](https://apuestaselfenix.netlify.app)
 
-![HTML5](https://img.shields.io/badge/HTML5-0D233A?style=for-the-badge&logo=html5&logoColor=E34F26)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0D233A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
-![JavaScript](https://img.shields.io/badge/JavaScript-0D233A?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
-![Supabase](https://img.shields.io/badge/Supabase-0D233A?style=for-the-badge&logo=supabase&logoColor=3ECF8E)
+![HTML5](docs/badges/html5.svg)
+![Tailwind CSS](docs/badges/tailwind-css.svg)
+![JavaScript](docs/badges/javascript.svg)
+![Supabase](docs/badges/supabase.svg)
 
 </div>
 
@@ -55,5 +55,5 @@ polla_el_fenix/
 
 Desarrollado por **Sneider Araque** y **Rúbel Maneiro**.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Sneider22-0D233A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Sneider22)
-[![GitHub](https://img.shields.io/badge/GitHub-rmaneiro28-0D233A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rmaneiro28)
+[![GitHub](docs/badges/github-sneider22.svg)](https://github.com/Sneider22)
+[![GitHub](docs/badges/github-rmaneiro28.svg)](https://github.com/rmaneiro28)
